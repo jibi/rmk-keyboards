@@ -1,6 +1,3 @@
-[tasks.install-llvm-tools]
-install_crate = { rustup_component_name = "llvm-tools" }
-
 [tasks.flip-link]
 install_crate = { crate_name = "flip-link", binary = "flip-link", test_arg = [
     "-h",
@@ -9,7 +6,7 @@ install_crate = { crate_name = "flip-link", binary = "flip-link", test_arg = [
 [tasks.build]
 command = "cargo"
 args = ["build", "--release"]
-dependencies = ["install-llvm-tools", "flip-link"]
+dependencies = ["flip-link"]
 
 
 [tasks.objcopy-central]
