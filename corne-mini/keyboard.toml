@@ -1,9 +1,9 @@
 [keyboard]
 name = "corne-mini"
 product_name = "corne-mini"
-vendor_id = 0x4c4b
-product_id = 0x4643
-manufacturer = "RMK"
+vendor_id = 0xFEED
+product_id = 0x0104
+manufacturer = "Keebart"
 chip = "rp2040"
 
 [layout]

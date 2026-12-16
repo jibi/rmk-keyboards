@@ -1,7 +1,7 @@
 {
-    "name": "corne-mini",
-    "vendorId": "0x4C4B",
-    "productId": "0x4643",
+    "name": "Corne Mini",
+    "vendorId": "0xFEED",
+    "productId": "0x0104",
     "lighting": "none",
     "matrix": {
         "rows": 4,
