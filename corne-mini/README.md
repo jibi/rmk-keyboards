@@ -1,53 +1,35 @@
-# RMK 
+# rmk-corne-mini
 
-RMK is a feature-rich and easy-to-use keyboard firmware.
+My RMK firmware port for the [Keebart Corne](https://keebart.com/products/corne) keyboard.
 
-## Use the template
+This firmware targets the wired mini versions of the Corne, with 20 keys and an
+integrated RP2040 controller on each half. The left half acts as the central
+and communicates with the right half over the USB-C split connection. It's built
+with [RMK](https://rmk.rs) and the [Embassy](https://embassy.dev) async embedded
+Rust ecosystem.
 
-1. Install [probe-rs](https://github.com/probe-rs/probe-rs)
+It supports live keymap editing in [Vial](https://get.vial.today/). The default
+keymap in [`keyboard.toml`](keyboard.toml) uses home-row modifiers and thumb
+layer-taps.
 
-   ```shell
-   # Linux/macOS
-   curl --proto '=https' --tlsv1.2 -LsSf https://github.com/probe-rs/probe-rs/releases/latest/download/probe-rs-tools-installer.sh | sh
+## Building
 
-   # Windows
-   irm https://github.com/probe-rs/probe-rs/releases/latest/download/probe-rs-tools-installer.ps1 | iex
-   ```
+From the project directory, enter the Nix dev shell and build the firmware.
 
-2. Build the firmware
+```sh
+nix develop
+cargo make uf2
+```
 
-   ```shell
-   cargo build --release
-   ```
+The task builds the release firmware and writes two UF2 files in the project
+directory:
 
-3. Flash using debug probe
+- `corne-mini-central.uf2` for the left half.
+- `corne-mini-peripheral.uf2` for the right half.
 
-   If you have a debug probe connected to your rp2040 board, flashing is quite simple: run the following command to automatically compile and flash RMK firmware to the board:
+## Flashing
 
-   ```shell
-   cargo run --release
-   ```
+Put each half into BOOTSEL mode separately.
 
-4. (Optional) Flash using USB
-
-   If you don't have a debug probe, you can use `elf2uf2-rs` to flash your rp2040 firmware via USB. There are several additional steps you have to do:
-
-   1. Install `elf2uf2-rs`: `cargo install elf2uf2-rs`
-   2. Update `.cargo/config.toml`, use `elf2uf2` as the flashing tool
-      ```diff
-      - runner = "probe-rs run --chip RP2040"
-      + runner = "elf2uf2-rs -d"
-      ```
-   3. Connect your rp2040 board holding the BOOTSEL key, ensure that rp's USB drive appears
-   4. Flash
-      ```shell
-      cargo run --release
-      ```
-      Then, you will see logs like if everything goes right:
-      ```shell
-      Finished release [optimized + debuginfo] target(s) in 0.21s
-      Running `elf2uf2-rs -d 'target\thumbv6m-none-eabi\release\rmk-rp2040'`
-      Found pico uf2 disk G:\
-      Transfering program to pico
-      173.00 KB / 173.00 KB [=======================] 100.00 % 193.64 KB/s  
-      ```
+Copy the matching UF2 file to its `RPI-RP2` drive. Once both halves are flashed,
+reconnect them and plug the computer into the left half.

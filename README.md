@@ -3,6 +3,7 @@
 My RMK firmware ports.
 
 - [Banime40](./banime40/)
+- [Corne Mini](./corne-mini/)
 
 ## Building
 
