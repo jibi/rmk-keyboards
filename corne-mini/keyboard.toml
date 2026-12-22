@@ -179,4 +179,4 @@ direct_pins = [
 ]
 
 [rmk]
-split_peripherals_num = 1
+num_split_peripherals = 1
