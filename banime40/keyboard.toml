@@ -17,16 +17,16 @@ chip = "rp2040"
 # e.g. the first row is E6 -> GPIO 7 -> PIN_7 and the first column is B4 -> GPIO 8 -> PIN_8.
 row_pins = ["PIN_7", "PIN_6", "PIN_5", "PIN_4"]
 col_pins = [
-    "PIN_8",
-    "PIN_9",
-    "PIN_21",
-    "PIN_23",
-    "PIN_20",
-    "PIN_22",
-    "PIN_26",
-    "PIN_27",
-    "PIN_28",
-    "PIN_29",
+  "PIN_8",
+  "PIN_9",
+  "PIN_21",
+  "PIN_23",
+  "PIN_20",
+  "PIN_22",
+  "PIN_26",
+  "PIN_27",
+  "PIN_28",
+  "PIN_29",
 ]
 row2col = false
 bootmagic = [0, 0]
@@ -101,5 +101,5 @@ No  No  No  No  No  No   Kc1    Kc2      Kc3  No
 No  No  No  No  No  Kp0  KpDot  KpEnter  No   No
 """
 
-# [storage]
-# clear_layout = true
+[storage]
+clear_layout = true
