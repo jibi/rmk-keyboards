@@ -1,0 +1,11 @@
+[package]
+name = "kb-reboot"
+version = "0.1.0"
+edition = "2021"
+description = "Reboot a keyboard into its bootloader over USB HID"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+hidapi = { version = "2.6", default-features = false, features = ["linux-native-basic-udev"] }
+rusb = "0.9"

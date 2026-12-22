@@ -29,6 +29,7 @@
             # build.rs compresses vial.json through the xz2 crate.
             pkgs.pkg-config
             pkgs.xz
+            pkgs.libusb1
             pkgs.git
           ];
         };
