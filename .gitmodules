@@ -1,3 +1,6 @@
 [submodule "rmk"]
 	path = rmk
 	url = https://github.com/rmk-rs/rmk.git
+[submodule "rmk-boot"]
+	path = rmk-boot
+	url = https://github.com/rmk-rs/rmk-boot.git
