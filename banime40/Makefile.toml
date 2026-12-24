@@ -3,6 +3,9 @@ install_crate = { crate_name = "flip-link", binary = "flip-link", test_arg = [
     "-h",
 ] }
 
+[tasks.install-llvm-tools]
+install_crate = { rustup_component_name = "llvm-tools" }
+
 [tasks.build]
 command = "cargo"
 args = ["build", "--release"]
@@ -15,12 +18,12 @@ install_crate = { crate_name = "cargo-binutils", binary = "cargo", test_arg = [
 ] }
 command = "cargo"
 args = ["objcopy", "--release", "--", "-O", "ihex", "rmk-banime40.hex"]
-dependencies = ["build"]
+dependencies = ["install-llvm-tools", "build"]
 
 [tasks.bin]
 command = "cargo"
 args = ["objcopy", "--release", "--", "-O", "binary", "rmk-banime40.bin"]
-dependencies = ["build"]
+dependencies = ["install-llvm-tools", "build"]
 
 [tasks.uf2]
 install_crate = { crate_name = "cargo-hex-to-uf2", binary = "cargo", test_arg = [
