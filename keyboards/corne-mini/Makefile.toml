@@ -6,10 +6,12 @@ install_crate = { crate_name = "flip-link", binary = "flip-link", test_arg = [
 [tasks.install-llvm-tools]
 install_crate = { rustup_component_name = "llvm-tools" }
 
+# Adapted from rmk/examples/use_config/rp2040_dfu_split/Makefile.toml:
+# central embeds the peripheral .bin, so build it first.
 [tasks.build]
 command = "cargo"
 args = ["build", "--release"]
-dependencies = ["flip-link"]
+dependencies = ["bin-peripheral", "install-llvm-tools", "flip-link"]
 
 
 [tasks.objcopy-central]
@@ -94,7 +96,12 @@ args = [
     "binary",
     "corne-mini-central.bin",
 ]
-dependencies = ["install-llvm-tools", "build"]
+dependencies = ["build-central"]
+
+[tasks.build-peripheral]
+command = "cargo"
+args = ["build", "--bin", "peripheral", "--release"]
+dependencies = ["install-llvm-tools", "flip-link"]
 
 [tasks.bin-peripheral]
 command = "cargo"
@@ -108,10 +115,15 @@ args = [
     "binary",
     "corne-mini-peripheral.bin",
 ]
-dependencies = ["install-llvm-tools", "build"]
+dependencies = ["build-peripheral"]
+
+[tasks.build-central]
+command = "cargo"
+args = ["build", "--bin", "central", "--release"]
+dependencies = ["bin-peripheral", "install-llvm-tools", "flip-link"]
 
 [tasks.bin]
-dependencies = ["bin-central", "bin-peripheral"]
+dependencies = ["bin-central"]
 
 [tasks.uf2]
 dependencies = ["uf2-central", "uf2-peripheral"]
