@@ -44,6 +44,7 @@
             pkgs.xz
             pkgs.libusb1
             pkgs.git
+            pkgs.dfu-util
           ];
         };
       }
