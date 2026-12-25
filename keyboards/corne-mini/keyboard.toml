@@ -138,6 +138,9 @@ rows = 4
 cols = 6
 row_offset = 4
 col_offset = 0
+# Built by `cargo make bin-peripheral` and embedded in the central firmware.
+firmware = "corne-mini-peripheral.bin"
+update_policy = "MatchHash"
 # Same single-wire serial connection as the central.
 serial = [{ instance = "PIO0", tx_pin = "PIN_12", rx_pin = "PIN_12" }]
 
