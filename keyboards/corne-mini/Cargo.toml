@@ -9,7 +9,7 @@ edition = "2021"
 license = "MIT OR Apache-2.0"
 
 [dependencies]
-rmk = { version = "0.9", features = ["split", "rp2040", "async_matrix"] }
+rmk = { version = "0.9", features = ["split", "rp2040", "async_matrix", "dfu_rp", "dfu_split"] }
 embassy-time = { version = "0.5", features = ["defmt"] }
 embassy-rp = { version = "0.10", features = [
   "rp2040",

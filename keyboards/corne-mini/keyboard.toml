@@ -76,6 +76,10 @@ No  No  No  No  No          No   Kc1    Kc2      Kc3  No
 [storage]
 clear_layout = true
 
+[dfu]
+# PIN_25 is part of the left half's switch matrix, so disable the default DFU LED.
+led = "none"
+
 [split]
 connection = "serial"
 
