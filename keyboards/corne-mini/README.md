@@ -12,24 +12,33 @@ It supports live keymap editing in [Vial](https://get.vial.today/). The default
 keymap in [`keyboard.toml`](keyboard.toml) uses home-row modifiers and thumb
 layer-taps.
 
-## Building
+## First flash
 
-From the project directory, enter the Nix dev shell and build the firmware.
+From the repository root, enter the Nix dev shell and build the Embassy
+bootloader:
 
 ```sh
 nix develop
+cd rmk-boot
+cargo make uf2-rp2040-8mb
+```
+
+Put each half into BOOTSEL mode and copy `rmk-boot-rp2040-8mb.uf2` to its
+`RPI-RP2` drive. Then, from the repository root, build the keyboard firmware:
+
+```sh
+cd ..
+cd keyboards/corne-mini
 cargo make uf2
 ```
 
-The task builds the release firmware and writes two UF2 files in the project
-directory:
+Flash `corne-mini-central.uf2` to the left half and
+`corne-mini-peripheral.uf2` to the right half, each through BOOTSEL.
 
-- `corne-mini-central.uf2` for the left half.
-- `corne-mini-peripheral.uf2` for the right half.
+## Updating over USB
 
-## Flashing
+From `keyboards/corne-mini`, with both halves connected, run:
 
-Put each half into BOOTSEL mode separately.
-
-Copy the matching UF2 file to its `RPI-RP2` drive. Once both halves are flashed,
-reconnect them and plug the computer into the left half.
+```sh
+cargo make dfu-flash
+```
