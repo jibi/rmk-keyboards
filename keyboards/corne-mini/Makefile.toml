@@ -125,5 +125,10 @@ dependencies = ["bin-peripheral", "install-llvm-tools", "flip-link"]
 [tasks.bin]
 dependencies = ["bin-central"]
 
+[tasks.dfu-flash]
+command = "sudo"
+args = ["dfu-util", "-a", "0", "-d", "feed:0104", "-D", "corne-mini-central.bin", "-R"]
+dependencies = ["bin"]
+
 [tasks.uf2]
 dependencies = ["uf2-central", "uf2-peripheral"]
